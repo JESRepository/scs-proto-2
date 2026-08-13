@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bmyi4mfok8361"]
+
+[ext_resource type="Script" uid="uid://d05qwayfde5ri" path="res://Scenes/HUDs/lobby_menu.gd" id="1_3t2es"]
+
+[node name="LobbyMenu" type="Control" unique_id=2108163771]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3t2es")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1971456907]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OpenHostSubmenuButton" type="Button" parent="VBoxContainer" unique_id=611301313]
+layout_mode = 2
+text = "Host"
+
+[node name="JoinSubmenuButton" type="Button" parent="VBoxContainer" unique_id=1580875722]
+layout_mode = 2
+text = "Join"
+
+[node name="HostSubmenu" type="ColorRect" parent="." unique_id=2038529182]
+visible = false
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+color = Color(0.41215247, 0.41215247, 0.41215247, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HostSubmenu" unique_id=327203801]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -23.5
+offset_right = 44.0
+offset_bottom = 23.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="HostSubmenu/VBoxContainer" unique_id=1982791557]
+layout_mode = 2
+text = "Lobby Type"
+horizontal_alignment = 1
+
+[node name="LobbyTypeSelector" type="OptionButton" parent="HostSubmenu/VBoxContainer" unique_id=663944250]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HostSubmenu/VBoxContainer" unique_id=804062443]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HostSubmenu/VBoxContainer/HBoxContainer" unique_id=2145231628]
+layout_mode = 2
+text = "Max Players: "
+
+[node name="SpinBox" type="SpinBox" parent="HostSubmenu/VBoxContainer/HBoxContainer" unique_id=2106914903]
+layout_mode = 2
+min_value = 2.0
+max_value = 16.0
+value = 2.0
+
+[node name="CreateLobbyButton" type="Button" parent="HostSubmenu/VBoxContainer" unique_id=1783711642]
+layout_mode = 2
+text = "Create Lobby"
+
+[node name="CloseHostSubmenu" type="Button" parent="HostSubmenu" unique_id=1592460329]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -8.0
+offset_bottom = 8.0
+grow_horizontal = 0
+text = "X"
