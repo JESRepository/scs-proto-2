@@ -32,7 +32,9 @@ func _process(_delta: float) -> void:
 
 func host_lobby(type: LobbyType, max_player_count: int) -> void:
 	# creates a lobby based on what type and player count we pass in
+	print("creating lobby")
 	Steam.createLobby(lobbies[type], max_player_count)
+	print("created lobby")
 
 
 func connect_steam_signals() -> void:
@@ -64,6 +66,7 @@ func _on_lobby_created(connect_id: int, _lobby_id: int) -> void:
 func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: int, response: int) -> void:
 	if response == Steam.CHAT_ROOM_ENTER_RESPONSE_SUCCESS:
 		# check to see if we are host
+		print("connected to lobby")
 		if Steam.getLobbyOwner(lobby_id) == Steam.getSteamID():
 			return
 		peer = SteamMultiplayerPeer.new()
@@ -75,5 +78,5 @@ func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: int, response: 
 
 
 #Called when joining from Steam interface
-func _on_join_requested(lobby_id: int, steam_id: int) -> void:
+func _on_join_requested(lobby_id: int, _steam_id: int) -> void:
 	Steam.joinLobby(lobby_id)
